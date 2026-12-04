@@ -10,7 +10,7 @@ from aga.modules.analyzer import RepoAnalyzer
 from aga.modules.readme_gen import ReadmeGenerator
 from aga.modules.uploader import ProjectScanner
 
-__version__ = "1.3.5"
+__version__ = "2.0.0"
 
 __all__ = [
     "GitHubClient",

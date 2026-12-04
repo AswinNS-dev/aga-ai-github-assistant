@@ -12,7 +12,7 @@ from aga.modules import RepoAnalyzer as ModuleRepoAnalyzer
 
 
 def test_package_exports():
-    assert __version__ == "1.3.5"
+    assert __version__ == "2.0.0"
     assert GitHubClient is not None
     assert AIEngine is not None
     assert RepoAnalyzer is not None
@@ -27,7 +27,7 @@ def test_cli_import():
     assert callable(cli)
 
 
-def test_app_demo_import():
-    from app.main import demo
-    assert demo is not None
-    assert hasattr(demo, "launch")
+def test_backend_app_import():
+    from backend.main import app
+    assert app is not None
+    assert hasattr(app, "routes")

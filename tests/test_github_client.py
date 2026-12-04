@@ -218,3 +218,23 @@ class TestGitHubClient:
         res = client.delete_file("owner/repo", "")
         assert "cannot be empty" in res
 
+    @patch("aga.core.github_client.Github")
+    def test_get_file_content_success(self, mock_github_class):
+        mock_repo = MagicMock()
+        mock_repo.default_branch = "main"
+        mock_file = MagicMock()
+        mock_file.name = "app.py"
+        mock_file.path = "src/app.py"
+        mock_file.decoded_content = b"print('ok')"
+        mock_file.size = 11
+        mock_file.sha = "abc123"
+        mock_file.html_url = "https://github.com/owner/repo/blob/main/src/app.py"
+        mock_repo.get_contents.return_value = mock_file
+        mock_github_class.return_value.get_repo.return_value = mock_repo
+
+        client = GitHubClient("token")
+        result = client.get_file_content("owner/repo", "src/app.py")
+        assert result["content"] == "print('ok')"
+        assert result["sha"] == "abc123"
+        assert result["size"] == 11
+

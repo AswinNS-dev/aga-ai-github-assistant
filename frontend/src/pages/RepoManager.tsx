@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
-import { listRepos, getContents, pushFile, deleteFile } from '@/lib/api'
+import { listRepos, getContents, getFileContent, pushFile, deleteFile } from '@/lib/api'
 import toast from 'react-hot-toast'
 import { Folder, FileCode, ChevronRight, Upload, Trash2 } from 'lucide-react'
 
@@ -53,6 +53,9 @@ export default function RepoManager() {
       loadContents(selectedRepo, item.path)
     } else {
       setTargetPath(item.path)
+      getFileContent(auth.github_token, selectedRepo, item.path)
+        .then((r) => setContent((r.data as { content: string }).content))
+        .catch(() => toast.error('Failed to load file content'))
     }
   }
 
