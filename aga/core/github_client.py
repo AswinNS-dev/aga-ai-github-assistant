@@ -115,6 +115,34 @@ class GitHubClient:
             logger.error(f"Error fetching contents for {clean_name} at '{safe_path}': {e}")
             return []
 
+    def get_file_content(
+        self,
+        repo_name: str,
+        path: str,
+        branch: Optional[str] = None,
+    ) -> dict:
+        """Fetch decoded file content and metadata from a repository."""
+        safe_path = _sanitize_path(path)
+        if not safe_path:
+            raise ValueError("File path cannot be empty.")
+
+        clean_name = _clean_repo_name(repo_name)
+        repo = self.client.get_repo(clean_name)
+        target_branch = branch if branch and branch.strip() else (repo.default_branch or "main")
+        content_file = repo.get_contents(safe_path, ref=target_branch)
+        if isinstance(content_file, list):
+            raise ValueError(f"'{safe_path}' is a directory, not a file.")
+
+        decoded = content_file.decoded_content.decode("utf-8", errors="ignore")
+        return {
+            "name": content_file.name,
+            "path": content_file.path,
+            "content": decoded,
+            "size": content_file.size,
+            "sha": content_file.sha,
+            "url": content_file.html_url,
+        }
+
     def push_file(
         self,
         repo_name: str,

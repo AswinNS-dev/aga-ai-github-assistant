@@ -1,8 +1,6 @@
-# Core Web & UI
-gradio>=4.0.0
+# Core Web & API
 fastapi
 uvicorn
-pandas
 
 # AI & LLM
 langchain
@@ -14,5 +12,7 @@ PyGithub>=2.0.0
 python-dotenv
 httpx
 
-# CLI
+# CLI & Credentials
 click>=8.0.0
+rich>=13.0.0
+keyring>=24.0.0

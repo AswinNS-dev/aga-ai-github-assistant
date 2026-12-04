@@ -1,12 +1,11 @@
 include README.md
 include pyproject.toml
 recursive-include aga *.py
-recursive-include app *.py
+recursive-include backend *.py
+recursive-include backend/static *
 recursive-include cli *.py
-recursive-exclude aga-ai-github-assistant *
+recursive-include frontend/dist *
 recursive-exclude tests *
-recursive-exclude backend *
-recursive-exclude .gradio *
-prune aga-ai-github-assistant
+recursive-exclude frontend/node_modules *
 prune tests
-prune backend
+prune frontend/node_modules

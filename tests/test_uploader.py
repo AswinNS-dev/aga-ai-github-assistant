@@ -21,7 +21,7 @@ class TestProjectScanner:
 
         # Create files
         (tmp_path / "main.py").write_text("print('hello')")
-        (tmp_path / "requirements.txt").write_text("gradio\nclick")
+        (tmp_path / "requirements.txt").write_text("fastapi\nclick")
         (tmp_path / "package.json").write_text('{"name": "test"}')
         (tmp_path / "app.ts").write_text("const x = 1;")
 
